@@ -1,5 +1,17 @@
 # Build notes
 
+## 2026-12-08 · house project sheet alignment (issue #35)
+
+- **`SECURITY.md` points at GitHub private vulnerability reporting.** It is already enabled on the repo
+  (`gh api repos/AutumnsGrove/pixelsort-go/private-vulnerability-reporting` answers `enabled: true`), so no
+  mailbox needs publishing. It makes no response-time promise: that is Autumn's to make, not ours.
+- **`restart: always` became `unless-stopped`.** A deliberate `docker compose stop` now survives a daemon
+  restart. The Meridian rule it was written for (never signal-reload with `docker kill`) is about how the
+  container is restarted, not the policy, so it stays in the comment. `PLAN.md` and `docs/dev/phase-8.md` follow;
+  the 2026-11-02 handoff is a dated record and keeps the old wording. It reaches the running host only when
+  the container is next recreated (`docker compose up -d`).
+- **`.golangci.yml` was already committed** and `make check` reads it, so the third checkbox needed no change.
+
 ## 2026-11-26 · the claude-review trial is over and pi-review reads again
 
 The switch in the two entries below lasted a day. `claude-code-action` reviewed fast and read well, but it

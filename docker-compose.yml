@@ -4,8 +4,9 @@
 services:
   pixelsort:
     image: ghcr.io/autumnsgrove/pixelsort@${PIXELSORT_IMAGE_DIGEST:?set by the updater}
-    # restart: always, and never signal-reload with `docker kill` (PLAN.md section 7).
-    restart: always
+    # unless-stopped, so a deliberate `docker compose stop` stays stopped across a daemon restart, and never
+    # signal-reload with `docker kill` (PLAN.md section 7).
+    restart: unless-stopped
     read_only: true
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
