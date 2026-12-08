@@ -84,7 +84,7 @@ Image size under 40 MB (print it).
 **Files.** `docker-compose.yml` (repo root, like Polaris, so Meridian's compose actions find it), `deploy/.env.example`.
 
 **Spec.** Service `pixelsort`: `image: ghcr.io/autumnsgrove/pixelsort@${PIXELSORT_IMAGE_DIGEST:?set by the updater}`,
-`restart: always` (never signal-reload a container with `docker kill`; see PLAN.md section 7), `read_only: true`, `cap_drop: [ALL]`,
+`restart: unless-stopped` (never signal-reload a container with `docker kill`; see PLAN.md section 7), `read_only: true`, `cap_drop: [ALL]`,
 `security_opt: [no-new-privileges:true]`, `tmpfs: [/tmp]`, `ports: ["127.0.0.1:${PIXELSORT_PORT:-8895}:8895"]`,
 `volumes: ["./data:/data", "./update-signal:/data/update-signal"]`, `env_file: .env`, and
 `user: "${PIXELSORT_UID:-1000}:${PIXELSORT_GID:-1000}"`.

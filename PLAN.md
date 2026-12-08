@@ -569,7 +569,7 @@ only carrying things Autumn explicitly shares or fetches. Write that into the RE
 |---|---|
 | Port | **8895** (next free; `8893`/`8894` are reserved for Cairn/Coffer). Loopback only, `tailscale serve` HTTPS in front. Verify free before reserving. |
 | Service shape | **Docker** (decided), following the Cairn/Warbler pattern: `~/Pixelsort/docker-compose.yml`, service `pixelsort`, image pinned by **digest** in `~/Pixelsort/.env`, built for `linux/arm64`, plus a `pixelsort-update.path`/`.service` watcher (digest pin, health check, rollback). Single static Go binary in a minimal image; multi-stage build (Node → web, Go → wasm + server). |
-| Container hygiene | `restart: always` (the Meridian 2026-11-01 incident: never signal-reload a container with `docker kill`), read-only rootfs, capabilities dropped, non-root, only `data/` writable. Needs **outbound** HTTPS to the Worker — unlike Warbler, it has a route out; document it. |
+| Container hygiene | `restart: unless-stopped` (the Meridian 2026-11-01 incident: never signal-reload a container with `docker kill`), read-only rootfs, capabilities dropped, non-root, only `data/` writable. Needs **outbound** HTTPS to the Worker — unlike Warbler, it has a route out; document it. |
 | Secrets | Worker URL + shared secret in `~/Pixelsort/.env`, never in the image or repo. |
 | Data | `~/Pixelsort/data/` — `pixelsort.db` (+WAL) and `images/`; **50 GB budget** |
 | Health | `GET /healthz` → `{"status":"ok","version":"…"}`; must answer in ms |
