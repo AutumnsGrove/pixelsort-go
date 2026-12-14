@@ -1,0 +1,6 @@
+{
+	"mode": "threshold",
+	"angle": 45,
+	"lo": 60,
+	"hi": 200
+}
