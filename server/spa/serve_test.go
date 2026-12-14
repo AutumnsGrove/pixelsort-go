@@ -24,6 +24,7 @@ func site() fstest.MapFS {
 		"_app/immutable/app.abc.js": {Data: []byte(strings.Repeat("export const x = 1;\n", 200))},
 		"logo.png":                  {Data: bytes.Repeat([]byte{0x89, 'P', 'N', 'G'}, 600)},
 		"tiny.json":                 {Data: []byte(`{"a":1}`)},
+		"manifest.webmanifest":      {Data: []byte(`{"name":"pixelsort-go"}`)},
 	}
 }
 
@@ -160,5 +161,17 @@ func TestMissingAssetsAndAPIPathsStillFail(t *testing.T) {
 	}
 	if rec := get(t, "/some/page", nil); rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), "hello") {
 		t.Fatalf("deep link should fall back to index.html: %d", rec.Code)
+	}
+}
+
+// Go's built-in type table has no .webmanifest and the container has no /etc/mime.types, so without our own
+// registration the manifest would go out with no type at all.
+func TestManifestHasManifestType(t *testing.T) {
+	rec := get(t, "/manifest.webmanifest", nil)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("status %d", rec.Code)
+	}
+	if got := rec.Header().Get("Content-Type"); got != "application/manifest+json" {
+		t.Fatalf("Content-Type %q, want application/manifest+json", got)
 	}
 }

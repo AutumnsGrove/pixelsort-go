@@ -137,6 +137,18 @@ triggers (`blocked`, `huge`, ...). Real equivalents come from the server.
 **W4.** Names, settings and presets are stored on the server (phase 6) once it exists; until then the app
 uses `localStorage` behind a small storage interface, so swapping is one file.
 
+**W5. The app icon is a photograph, sorted by Pixelsort: an exception to the house icon rule** (issue #37,
+2026-12-14). `homelab/docs/project-start.md` §2.16 asks for a flat, hand-drawn master SVG with no photographs
+and no generated art. Pixelsort's icon is the app's own output instead: the centre square of Autumn's own aerial
+photo of an autumn forest, threshold-sorted at 45° along the conifer strip that crosses it. The rule exists to
+keep icons legible and licence-clean, and both still hold: the photo is Autumn's, so it ships under the repo's
+licence, and the dark diagonal strip still reads at 32 px. A flat drawing of a pixel sort was considered and
+rejected, because an app that makes pictures should wear one. `web/icon/` holds the source and
+`web/icon/make.sh` rebuilds the set; the engine is deterministic, so the same photo and recipe give the same
+icon. The master is full-bleed texture with no glyph, so it doubles as the maskable art: a launcher's circle
+crop keeps the strip through the middle and loses only edge foliage. The shell links `favicon-32.png` rather
+than `favicon.svg`, which is a 250 KB photo where a 4 KB PNG does the job.
+
 ## Server
 
 **S1.** `modernc.org/sqlite`, WAL mode, forward-only migrations as embedded `.sql` files and a

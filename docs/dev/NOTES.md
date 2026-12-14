@@ -1,5 +1,23 @@
 # Build notes
 
+## 2026-12-14 · a Home Screen icon, made by Pixelsort (issue #37)
+
+- **The icon is an exception to §2.16, written down as decision W5.** Autumn chose it: her own photo, sorted
+  by the app, rather than a flat drawing. The source, the recipe and `make.sh` are in `web/icon/`; the seven
+  rendered files and the manifest are in `web/static/`, at the root where iOS also looks for a touch icon.
+- **Recipe C of four.** Random and threshold sorts at 45° and 135° were compared at 512, 180 and 32 px. The
+  threshold sort at 45° keeps the reds and pinks, and its streaks follow the conifer strip, so the diagonal
+  survives at favicon size. `{"mode":"threshold","angle":45,"lo":60,"hi":200}`, defaults otherwise.
+- **The source photo is a reduced copy.** Photos exported a 1182×665 derivative, so the centre square is
+  665 px. That is above the 512 the largest icon needs; a full-resolution export would change nothing visible.
+- **The server now types `.webmanifest` as `application/manifest+json`**, in both the embedded and the dev
+  handler. Go's built-in table has no entry for it, and the test showed it going out as `text/plain`.
+- **The opacity test decodes the PNG.** The house generator writes RGBA even from an opaque master, so
+  checking the colour type proved nothing; `manifest.test.ts` unfilters the touch icon and asserts every alpha
+  is 255, and fails on a transparent one (checked by swapping one in).
+- **Not done here:** the service worker and shell cache from the same rule; that is its own piece of work.
+- **Needs Autumn:** the intake sheet line for pixelsort-go in homelab should note the icon exception (W5).
+
 ## 2026-12-08 · house project sheet alignment (issue #35)
 
 - **`SECURITY.md` points at GitHub private vulnerability reporting.** It is already enabled on the repo
