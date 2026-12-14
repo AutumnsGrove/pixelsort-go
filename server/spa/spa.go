@@ -1,5 +1,5 @@
 // Package spa serves the built web app: static files from an fs.FS, with index.html as the fallback for client-side
-// routes, long caching for hashed assets and the right type for WebAssembly.
+// routes, long caching for hashed assets and the right type for WebAssembly and the web manifest.
 package spa
 
 import (
@@ -17,6 +17,7 @@ import (
 // index.html so deep links work; missing assets and API paths get a plain 404.
 func Handler(fsys fs.FS) http.Handler {
 	_ = mime.AddExtensionType(".wasm", "application/wasm")
+	_ = mime.AddExtensionType(".webmanifest", "application/manifest+json")
 	files := &assets{fsys: fsys}
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		p := path.Clean("/" + r.URL.Path)
