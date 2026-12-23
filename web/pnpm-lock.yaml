@@ -27,6 +27,9 @@ importers:
         specifier: ^1.65.2
         version: 1.65.2
     devDependencies:
+      '@autumnsgrove/shell':
+        specifier: github:AutumnsGrove/shared-shell#c80cab1e2e629319052a8ee928b681ec7ab3fcc2
+        version: https://codeload.github.com/AutumnsGrove/shared-shell/tar.gz/c80cab1e2e629319052a8ee928b681ec7ab3fcc2
       '@axe-core/playwright':
         specifier: ^4.14.0
         version: 4.14.0(playwright-core@1.64.1)
@@ -83,6 +86,10 @@ importers:
         version: 5.1.0(@types/node@26.6.6)(vite@8.3.5(@types/node@26.6.6))
 
 packages:
+
+  '@autumnsgrove/shell@https://codeload.github.com/AutumnsGrove/shared-shell/tar.gz/c80cab1e2e629319052a8ee928b681ec7ab3fcc2':
+    resolution: {tarball: https://codeload.github.com/AutumnsGrove/shared-shell/tar.gz/c80cab1e2e629319052a8ee928b681ec7ab3fcc2}
+    version: 0.3.0
 
   '@axe-core/playwright@4.14.0':
     resolution: {integrity: sha512-SGUhG5PIHd2eMdpgBF2PyQLOhX+qyDR2PT4cmoS4Qk2ak+jX/rrSvst9l0PGv5WTHolKpUMvVmoHpr4cZgf1RQ==}
@@ -1159,6 +1166,8 @@ packages:
     resolution: {integrity: sha512-msJxIvYDYcoNL+PJsu+7qmpDWsYmAxTY+2TNYXXF0hzBzBk0BMecOqDOG/EckUoKCuKwObfbugIl8QpqHDXeFA==}
 
 snapshots:
+
+  '@autumnsgrove/shell@https://codeload.github.com/AutumnsGrove/shared-shell/tar.gz/c80cab1e2e629319052a8ee928b681ec7ab3fcc2': {}
 
   '@axe-core/playwright@4.14.0(playwright-core@1.64.1)':
     dependencies:
