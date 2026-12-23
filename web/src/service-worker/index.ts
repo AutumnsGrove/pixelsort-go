@@ -14,4 +14,11 @@ import { assets, immutable } from '$app/manifest';
 import { shellWorker } from '@autumnsgrove/shell';
 import { policy } from '../lib/shell';
 
-shellWorker({ ...policy, version, immutable, assets });
+// The engine is left out of the precache. It is a 4.9 MB build artefact that the app downloads on purpose,
+// with its own stall detection, retries, loading state and error dialog (src/lib/engine/loader.ts) — precaching
+// it would pull it on every first visit, take the download out of the app's hands, and break the e2e spec that
+// models a dropped connection. It is not precached, not under /_app/immutable/ and not a navigation, so the
+// worker's route() leaves it to the network untouched.
+const shellAssets = assets.filter(({ path }) => !path.endsWith('engine.wasm'));
+
+shellWorker({ ...policy, version, immutable, assets: shellAssets });

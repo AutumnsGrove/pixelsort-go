@@ -18,6 +18,9 @@ describe('the shell cache', () => {
 	for (const { name, fn } of shellConformance(policy)) it(name, fn);
 
 	it('names the API and the health probe as pixelsort data', () => {
+		// The literal, not just policy.cachePrefix === CACHE_PREFIX: changing the prefix orphans the caches
+		// the previous build left behind.
+		expect(CACHE_PREFIX).toBe('pixelsort-shell-');
 		expect(policy.cachePrefix).toBe(CACHE_PREFIX);
 		expect([...policy.dataPaths].sort()).toEqual(['/api', '/healthz']);
 	});
@@ -29,6 +32,13 @@ describe('the worker wiring', () => {
 		expect(worker).toMatch(/from '\$app\/env'/);
 		expect(worker).toMatch(/shellWorker\(\{/);
 		expect(worker).not.toMatch(/\.put\(/);
+	});
+
+	it('leaves the lazily downloaded engine out of the precache', () => {
+		// engine.wasm is built into static/ by `make wasm`; precaching it would pull 4.9 MB on a first visit
+		// and take the download away from the app's own retry and progress UX.
+		expect(worker).toMatch(/!path\.endsWith\('engine\.wasm'\)/);
+		expect(worker).toMatch(/assets:\s*shellAssets/);
 	});
 
 	it('keys the cache by the house digest of the build sources', () => {
