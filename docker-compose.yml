@@ -11,6 +11,11 @@ services:
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
     tmpfs: [/tmp]
+    # House standard 2.17 (issue #40): measured idle baseline 18.9 MiB (homelab/docs/pixelsort.md);
+    # 256 MiB leaves headroom for image work and the 384 MiB memory+swap ceiling leaves 128 MiB of
+    # swap headroom.
+    mem_limit: 256m
+    memswap_limit: 384m
     # Run as the deploy user's uid and gid, not the image's 65532: the host-side watcher and the backup script must be
     # able to read and write ./data (restoring a snapshot, copying it for backup). install.sh writes these into .env.
     user: "${PIXELSORT_UID:-1000}:${PIXELSORT_GID:-1000}"
