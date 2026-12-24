@@ -124,8 +124,8 @@ repository: add the `archive` row to the table there when you apply the snippet.
 
 The container makes outside calls only to its own Cloudflare Worker, carrying only what you explicitly share or fetch. It never contacts GHCR (only the watcher
 on the host does) and cannot name an image. It has no accounts: access is the tailnet. "Unlisted" share links are not private. The container runs read-only
-with all capabilities dropped, `no-new-privileges`, and a
-256 MiB RAM / 384 MiB swap cap (house standard 2.17, issue #40).
+with all capabilities dropped, `no-new-privileges`, a 256 MiB RAM cap, and a 384 MiB memory+swap
+ceiling (128 MiB of swap headroom; house standard 2.17, issue #40).
 
 ## Drafted text for the homelab repository
 
