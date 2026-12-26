@@ -1,6 +1,6 @@
 # Build notes
 
-## 2026-12-25 · the helper model moves to DeepSeek V4.1 Flash 1214
+## 2026-12-26 · the helper model moves to DeepSeek V4.1 Flash 1214
 
 - **`DefaultHelperModel` is `deepseek/deepseek-v4.1-flash-1214`.** The 1017 snapshot it replaced on
   2026-12-15 is the previous model, and the helper needs a vision model, which this one still is: OpenRouter
