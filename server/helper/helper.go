@@ -95,7 +95,7 @@ type Event struct {
 // Options configures a Service.
 type Options struct {
 	Provider provider.Provider
-	// Model is the model's name on the provider, for example "deepseek/deepseek-v4.1-flash-1017".
+	// Model is the model's name on the provider, for example "deepseek/deepseek-v4.1-flash-1214".
 	Model string
 	// Vision confirms the model accepts pictures before anything is sent. Nil refuses every run.
 	Vision VisionChecker
