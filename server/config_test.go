@@ -64,7 +64,7 @@ func TestHelperIsOffUntilAKeyIsGivenAndHasASaneDefaultModel(t *testing.T) {
 	if !c.HelperConfigured() || c.HelperKey != "sk-or-test" {
 		t.Fatalf("the key is trimmed and turns the helper on: %+v", c)
 	}
-	if c.HelperModel != "deepseek/deepseek-v4.1-flash-1017" {
+	if c.HelperModel != "deepseek/deepseek-v4.1-flash-1214" {
 		t.Fatalf("default model %q", c.HelperModel)
 	}
 	c, err = LoadConfig(env(map[string]string{"PIXELSORT_OPENROUTER_KEY": "k", "PIXELSORT_HELPER_MODEL": "acme/vision-1"}))

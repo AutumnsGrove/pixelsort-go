@@ -29,7 +29,7 @@ type Config struct {
 }
 
 // DefaultHelperModel is the vision model the Shape helper asks unless PIXELSORT_HELPER_MODEL says otherwise.
-const DefaultHelperModel = "deepseek/deepseek-v4.1-flash-1017"
+const DefaultHelperModel = "deepseek/deepseek-v4.1-flash-1214"
 
 // HelperConfigured reports whether the Shape helper can ask a model.
 func (c Config) HelperConfigured() bool { return c.HelperKey != "" }

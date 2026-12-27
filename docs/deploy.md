@@ -66,7 +66,7 @@ needs none of this and always works.
    says it is on. The first request on each device shows the notice about what is sent.
 
 `PIXELSORT_HELPER_MODEL` overrides the model (`vendor/name`, and it must accept pictures). The default is
-`deepseek/deepseek-v4.1-flash-1017`, which reads images. A model that does not take pictures is refused with a sentence
+`deepseek/deepseek-v4.1-flash-1214`, which reads images. A model that does not take pictures is refused with a sentence
 naming it rather than a failed request; so is a model the provider does not list. Two requests run at once and twelve a
 minute, so a runaway tab cannot spend the account.
 

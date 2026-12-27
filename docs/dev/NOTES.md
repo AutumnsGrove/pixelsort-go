@@ -1,5 +1,20 @@
 # Build notes
 
+## 2026-12-26 · the helper model moves to DeepSeek V4.1 Flash 1214
+
+- **`DefaultHelperModel` is `deepseek/deepseek-v4.1-flash-1214`.** The 1017 snapshot it replaced on
+  2026-12-15 is the previous model, and the helper needs a vision model, which this one still is: OpenRouter
+  lists it as text+image input across its endpoints, 1M context. The cheapest served endpoint is $0.02/M in
+  and $0.10/M out, half the 1017 output price. `server/config_test.go` asserts the new default and the
+  override still reads `PIXELSORT_HELPER_MODEL`.
+- **The mockup keeps the old name on purpose.** `mockups/shared/assistant.js` still has `model:
+  "deepseek/deepseek-v4.1-flash-1017"` in its `DEFAULTS`; `mockups/` is read-only by rule and no mockup
+  acceptance test reads that string. It is a walkthrough page, not the app.
+- **The dated notes below are records and keep the old wording** (2026-11-02 and 2026-11-09 entries): they
+  describe what was checked against OpenRouter on those dates.
+- **Needs Autumn:** nothing required; the running container picks the new default up on its next recreate
+  (`docker compose up -d`). No deployment sets `PIXELSORT_HELPER_MODEL`, so the code default is what runs.
+
 ## 2026-12-14 · a Home Screen icon, made by Pixelsort (issue #37)
 
 - **The icon is an exception to §2.16, written down as decision W5.** Autumn chose it: her own photo, sorted

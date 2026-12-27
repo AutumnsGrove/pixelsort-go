@@ -90,7 +90,7 @@ status, `Content-Type` (sniffed), and `X-Source-URL`. Failures keep the Worker's
 
 ## Shape helper
 
-Off unless `PIXELSORT_OPENROUTER_KEY` is set (`PIXELSORT_HELPER_MODEL` picks the model; the default is `deepseek/deepseek-v4.1-flash-1017`, and it
+Off unless `PIXELSORT_OPENROUTER_KEY` is set (`PIXELSORT_HELPER_MODEL` picks the model; the default is `deepseek/deepseek-v4.1-flash-1214`, and it
 must accept pictures). When it is off the route does not exist and `GET /api/features` says `"helper": false`. The key stays in the server: it is
 never sent to the browser and never logged, and neither are prompts or pictures.
 
